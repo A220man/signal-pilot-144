@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_feature": "feat-signal-history",
+  "current_feature": "feat-signal-map",
   "features": [
     {
       "id": "feat-add-signal-pilot",
@@ -24,6 +24,21 @@
       "acceptance": [
         "SignalPilot accepts optional maxBuffer and retains the most recent processed values",
         "process() output is unchanged; history exposes a bounded copy of processed values"
+      ],
+      "implementation": [
+        "src/index.ts"
+      ],
+      "tests": [
+        "src/__tests__/index.test.ts"
+      ]
+    },
+    {
+      "id": "feat-signal-map",
+      "title": "SignalPilot.map transform over history",
+      "status": "done",
+      "acceptance": [
+        "map(transform) returns a new array of transformed history values",
+        "map does not mutate history; empty history yields an empty array"
       ],
       "implementation": [
         "src/index.ts"
