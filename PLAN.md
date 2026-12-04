@@ -4,7 +4,7 @@ Each round completes one feature or repair. Future items are planned, not implem
 
 ## Current round
 
-feat-signal-history
+feat-signal-map
 
 ## Roadmap
 
@@ -27,6 +27,18 @@ Status: done
 Acceptance:
 - SignalPilot accepts optional maxBuffer and retains the most recent processed values
 - process() output is unchanged; history exposes a bounded copy of processed values
+
+Implementation: `src/index.ts`
+
+Tests: `src/__tests__/index.test.ts`
+
+### feat-signal-map — SignalPilot.map transform over history
+
+Status: done
+
+Acceptance:
+- map(transform) returns a new array of transformed history values
+- map does not mutate history; empty history yields an empty array
 
 Implementation: `src/index.ts`
 

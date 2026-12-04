@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## Unreleased — feat-signal-map
+- SignalPilot.map(transform) returns a new array of transformed history values without mutating history.
+- Added tests covering transform, index argument, non-mutation, and empty-history cases.
+
 ## 1.4.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.

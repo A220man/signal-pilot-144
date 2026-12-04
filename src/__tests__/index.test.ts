@@ -36,4 +36,17 @@ describe('SignalPilot', () => {
     pilot.process([5]);
     expect(pilot.history).toEqual([10]);
   });
+
+  it('maps history values through a transform without mutating history', () => {
+    const pilot = new SignalPilot(2, 3);
+    pilot.process([1,2,3,4]);
+    expect(pilot.map(v => v * 10)).toEqual([40,60,80]);
+    expect(pilot.history).toEqual([4,6,8]);
+    expect(pilot.map((v, i) => v + i)).toEqual([4,7,10]);
+  });
+
+  it('returns an empty array from map when history is empty', () => {
+    const pilot = new SignalPilot(2, 3);
+    expect(pilot.map(v => v)).toEqual([]);
+  });
 });
