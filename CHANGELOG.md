@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.6.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.5.1 — work-in-progress checkpoint
+
+- SignalPilot.map(transform, thisArg) now supports optional thisArg parameter for context binding, fully compatible with Array.prototype.map signature.
+- Added generic type parameter U to map method.
+- map does not mutate history; empty history yields an empty array.
+
 ## 1.5.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.

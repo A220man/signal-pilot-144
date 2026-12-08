@@ -13,8 +13,8 @@ export class SignalPilot {
     }
     return out;
   }
-  map(transform: (value: number, index: number) => number): number[] {
-    return this.buffer.map(transform);
+  map<U>(transform: (value: number, index: number, array: number[]) => U, thisArg?: any): U[] {
+    return this.buffer.map(transform, thisArg);
   }
   get history(): number[] { return [...this.buffer]; }
   reset(): void { this.buffer.splice(0); }
