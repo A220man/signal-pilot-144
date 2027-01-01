@@ -49,4 +49,19 @@ describe('SignalPilot', () => {
     const pilot = new SignalPilot(2, 3);
     expect(pilot.map(v => v)).toEqual([]);
   });
+
+  it('map supports thisArg parameter for context binding', () => {
+    const pilot = new SignalPilot(1, 5);
+    pilot.process([10, 20, 30, 40]);
+
+    const obj = { logged: [] as number[] };
+    const result = pilot.map(function(this: any, v: number) {
+      this.logged.push(v);
+      return v * 2;
+    }, obj);
+
+    expect(result).toEqual([20, 40, 60, 80]);
+    expect(obj.logged).toEqual([10, 20, 30, 40]);
+    expect(pilot.history).toEqual([10, 20, 30, 40]);
+  });
 });
